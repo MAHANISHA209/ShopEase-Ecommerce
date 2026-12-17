@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home - ShopEase{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>Welcome to ShopEase</h1>
+    <p>Discover amazing products at great prices.</p>
+</section>
+
+<section class="products-section">
+    <h2>Our Products</h2>
+
+    <div class="product-grid">
+
+        {% for product in products %}
+        <div class="product-card">
+
+            <div class="product-image">
+                {% if product.image %}
+                    <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">
+                {% else %}
+                    <div class="placeholder">No Image</div>
+                {% endif %}
+            </div>
+
+            <div class="product-info">
+                <h3>{{ product.name }}</h3>
+
+                <p>{{ product.description }}</p>
+
+                <h3 class="price">₹{{ "%.2f"|format(product.price) }}</h3>
+
+                <p>Available Stock: {{ product.stock }}</p>
+
+                {% if product.stock > 0 %}
+                    {% if session.get('user_id') %}
+                        <a href="{{ url_for('add_to_cart', product_id=product.id) }}" class="btn">
+                            Add to Cart
+                        </a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="btn">
+                            Login to Buy
+                        </a>
+                    {% endif %}
+                {% else %}
+                    <button class="btn disabled" disabled>Out of Stock</button>
+                {% endif %}
+            </div>
+
+        </div>
+        {% else %}
+            <p>No products available yet.</p>
+        {% endfor %}
+
+    </div>
+</section>
+
+{% endblock %}

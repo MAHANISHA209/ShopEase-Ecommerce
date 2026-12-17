@@ -1,0 +1,87 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - ShopEase{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Admin Dashboard</h2>
+
+    <section class="admin-section">
+        <h3>Add New Product</h3>
+
+        <form method="POST" action="{{ url_for('add_product') }}">
+            <input type="text" name="name"
+                   placeholder="Product Name" required>
+
+            <textarea name="description"
+                      placeholder="Product Description"></textarea>
+
+            <input type="number" name="price"
+                   placeholder="Price" step="0.01"
+                   min="0.01" required>
+
+            <input type="number" name="stock"
+                   placeholder="Stock Quantity"
+                   min="0" required>
+
+            <input type="text" name="image"
+                   placeholder="Image filename (optional)">
+
+            <button type="submit">Add Product</button>
+        </form>
+    </section>
+
+    <hr>
+
+    <section class="admin-section">
+        <h3>Manage Products</h3>
+
+        {% for product in products %}
+            <div class="order-card">
+                <h4>{{ product.name }}</h4>
+                <p>Price: ₹{{ product.price }}</p>
+                <p>Stock: {{ product.stock }}</p>
+
+                <form method="POST"
+                      action="{{ url_for('delete_product', product_id=product.id) }}">
+                    <button type="submit">Delete Product</button>
+                </form>
+            </div>
+        {% else %}
+            <p>No products available.</p>
+        {% endfor %}
+    </section>
+
+    <hr>
+
+    <section class="admin-section">
+        <h3>Customer Orders</h3>
+
+        {% for order in orders %}
+            <div class="order-card">
+                <h4>Order #{{ order.id }}</h4>
+
+                <p>User ID: {{ order.user_id }}</p>
+                <p>Total: ₹{{ order.total_amount }}</p>
+                <p>Current Status: {{ order.status }}</p>
+
+                <form method="POST"
+                      action="{{ url_for('update_order', order_id=order.id) }}">
+
+                    <select name="status">
+                        <option value="Pending">Pending</option>
+                        <option value="Processing">Processing</option>
+                        <option value="Shipped">Shipped</option>
+                        <option value="Delivered">Delivered</option>
+                    </select>
+
+                    <button type="submit">Update Status</button>
+                </form>
+            </div>
+        {% else %}
+            <p>No customer orders yet.</p>
+        {% endfor %}
+    </section>
+</div>
+{% endblock %}

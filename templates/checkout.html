@@ -1,0 +1,55 @@
+
+{% extends "base.html" %}
+
+{% block title %}Checkout - ShopEase{% endblock %}
+
+{% block content %}
+
+<section class="checkout-section">
+
+    <div class="checkout-card">
+
+        <h2>Order Checkout</h2>
+        <p>Review your order before placing it.</p>
+
+        <h3>Order Summary</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>₹{{ "%.2f"|format(item.product.price) }}</td>
+                    <td>₹{{ "%.2f"|format(item.product.price * item.quantity) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="checkout-total">
+            <h3>Total Amount: ₹{{ "%.2f"|format(total) }}</h3>
+        </div>
+
+        <form method="POST" action="{{ url_for('checkout') }}">
+            <button type="submit" class="submit-btn">
+                Place Order
+            </button>
+        </form>
+
+        <a href="{{ url_for('cart') }}" class="back-link">Back to Cart</a>
+
+    </div>
+
+</section>
+
+{% endblock %}
